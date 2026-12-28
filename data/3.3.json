@@ -865,7 +865,7 @@
     ],
     "why": [
      "Correct: Block stops requests from a client that exceeds the threshold until the next period starts.",
-     "Incorrect: Allow lets the requests through, which defeats the purpose of the rate limit. Use Allow for trusted sources that must bypass other rules.",
+     "Incorrect: rate-limit rules do not support the Allow action. To let trusted sources bypass other rules, create a separate match rule with the Allow action.",
      "Incorrect: Log records the match and lets the request continue. Use it to observe rate-limit hits before you enforce them."
     ]
    }

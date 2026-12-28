@@ -76,14 +76,14 @@
   "obj": "4.2.1",
   "difficulty": "hard",
   "type": "single",
-  "stem": "Tailspin Toys has Microsoft Sentinel enabled on Workspace1. User1 has the Microsoft Sentinel Contributor role on the resource group that contains Workspace1 and must connect Workspace1 to the Microsoft Defender portal. Workspace1 does not appear on the SIEM workspaces page for User1. User1 must not receive the Owner role.\n\nWhich additional role should you assign to User1 at the subscription scope?",
-  "explanation": "Onboarding a workspace to the Defender portal needs either Owner on the subscription, or User Access Administrator at subscription scope combined with Microsoft Sentinel Contributor at subscription or resource group scope. Workspaces you lack the roles for are not listed.",
-  "ref": "https://learn.microsoft.com/azure/sentinel/isv/sentinel-data-lake-onboarding",
+  "stem": "Tailspin Toys has Microsoft Sentinel enabled on one workspace named Workspace1. User1 has the Microsoft Entra Security Administrator role and the Microsoft Sentinel Contributor role on the resource group that contains Workspace1, and must connect Workspace1 to the Microsoft Defender portal. Workspace1 does not appear for User1 to connect. User1 must not receive the Owner role.\n\nWhich additional role should you assign to User1 at the subscription scope?",
+  "explanation": "Onboarding Microsoft Sentinel to the Defender portal needs at least Security Administrator in Microsoft Entra ID plus either an unconditional Owner assignment on the subscription, or User Access Administrator together with Microsoft Sentinel Contributor. Workspaces for which you lack permissions are not listed.",
+  "ref": "https://learn.microsoft.com/azure/sentinel/microsoft-sentinel-onboard",
   "choices": [
    "Log Analytics Contributor",
    "User Access Administrator",
    "Monitoring Contributor",
-   "Microsoft Entra Security Administrator"
+   "Contributor"
   ],
   "answer": [
    1
@@ -92,7 +92,7 @@
    "Incorrect: Log Analytics Contributor manages workspace settings and data but does not include the role-assignment permissions that onboarding uses. It suits someone who manages tables and retention.",
    "Correct: User Access Administrator at the subscription plus the Microsoft Sentinel Contributor that User1 already holds is the least-privilege alternative to Owner for connecting a workspace to the Defender portal.",
    "Incorrect: Monitoring Contributor manages Azure Monitor resources such as data collection rules and alerts. It does not satisfy the onboarding prerequisite. Use it for people who create DCRs.",
-   "Incorrect: This Entra role is needed to onboard a tenant to the Sentinel data lake, not to connect a workspace to the Defender portal. It is an Entra directory role, not an Azure subscription role."
+   "Incorrect: Contributor manages Azure resources but cannot assign roles, and it does not replace the User Access Administrator requirement. Use it to manage resources without access control."
   ]
  },
  {
@@ -1452,7 +1452,7 @@
   ],
   "rationale": [
    "Incorrect: A search job fetches records that match criteria into a _SRCH table. It fits when you know what to look for, but here no search term is known and the full week is needed.",
-   "Incorrect: Auxiliary tables stay queryable but are low cost because queries across tables are unoptimized, and alerts stop working on them. Switching a plan is not a targeted way to get full KQL on one week of data.",
+   "Incorrect: Auxiliary is a low-cost plan for verbose data, and restore is not supported for Auxiliary tables. Changing the table plan is not a way to run full KQL on data from 14 months ago.",
    "Incorrect: Export rules send newly ingested data to storage going forward. They do not make existing long-term data queryable in the workspace.",
    "Correct: Restore creates a _RST table for the chosen range, and you run full KQL against it. Dismiss the restore afterward to stop billing."
   ]
@@ -1529,7 +1529,7 @@
    "Incorrect: Compliance Administrator includes the needed permissions but also covers many compliance features. It is broader than required for a user who only searches audit data.",
    "Incorrect: Global Administrator is highly privileged and should be limited to emergencies. It grants far more than audit search needs.",
    "Correct: The View-Only Audit Logs role allows searching the audit log without more administrative rights, which is the least-privilege fit.",
-   "Incorrect: Security Reader provides read access to many security features but is not listed as granting access to audit log search. It would not meet the requirement."
+   "Incorrect: Security Reader gives read access to many security features, but it is not among the role groups that are assigned View-Only Audit Logs, so audit search is not available with it."
   ]
  },
  {

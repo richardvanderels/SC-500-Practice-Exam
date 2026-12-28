@@ -210,24 +210,24 @@
   "obj": "3.1.3",
   "difficulty": "easy",
   "type": "single",
-  "stem": "Relecloud builds agents in Microsoft Copilot Studio. The security team wants Microsoft Defender to scan agent tool invocations at runtime, detect cross-prompt injection attempts and block malicious actions.\n\nWhich setting should you turn on?",
+  "stem": "Relecloud builds agents in Microsoft Copilot Studio with the standard agent harness. Security for AI agents is enabled in Microsoft Defender, and Defender currently only audits the agents. The security team wants tool invocations that attempt secret exfiltration to be blocked before they run.\n\nWhat should you configure?",
   "choices": [
-   "Real-time protection for Copilot Studio in the Security for AI settings of Microsoft Defender",
-   "Enable data security for AI interactions in the Defender for AI Services plan",
-   "Enable user prompt evidence in the Defender for AI Services plan settings",
-   "A Foundry guardrail control with Annotate and block on the tool call intervention point"
+   "A custom real-time protection rule in the Security for AI settings of Defender",
+   "Data security for AI interactions in the Defender for AI Services plan settings",
+   "The prompt evidence collection setting in the Security for AI settings of Defender",
+   "A Foundry guardrail control with Annotate and block on the tool call point"
   ],
   "answer": [
    0
   ],
-  "explanation": "Real-time protection for Copilot Studio lets Defender scan agent tool invocations in real time, detect suspicious behavior or cross-prompt injection, and block the action.",
+  "explanation": "The built-in default real-time protection rule audits all agents without blocking. A custom rule under Settings, Security for AI, Policies & rules, Real-time protection blocks matching actions for the selected detection types. This replaced the earlier Copilot Studio real-time protection onboarding, which was retired on December 23, 2026. Protection for Copilot Studio agents is in preview.",
   "rationale": [
-   "Correct: turning on Real-time protection in the Copilot Studio step of the Defender portal lets Defender scan tool invocations, detect cross-prompt injection attacks and block malicious actions.",
-   "Incorrect: data security for AI interactions lets Microsoft Purview analyze prompts and responses of Azure AI services. It does not block Copilot Studio tool calls. Use it for classification and audit.",
-   "Incorrect: user prompt evidence only controls whether alert evidence contains prompt snippets in Defender for Cloud. It does not block anything. Use it to help triage AI service alerts.",
-   "Incorrect: Foundry guardrails apply to agents built in Foundry Agent Service, not to Copilot Studio agents. Use that control for Foundry agents that call tools."
+   "Correct: a custom real-time protection rule with the Secret exfiltration detection type blocks matching tool invocations of the scoped agents before they execute.",
+   "Incorrect: data security for AI interactions lets Microsoft Purview analyze prompts and responses of Azure AI services. It does not block Copilot Studio tool calls.",
+   "Incorrect: prompt evidence collection controls whether alerts include suspicious prompt and response snippets. It does not block anything. Use it to help triage alerts.",
+   "Incorrect: Foundry guardrails apply to models and agents built in Microsoft Foundry, not to Copilot Studio agents. Use that control for Foundry agents that call tools."
   ],
-  "ref": "https://learn.microsoft.com/defender-xdr/security-for-ai/get-started-defender-security-for-ai"
+  "ref": "https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-real-time-protection"
  },
  {
   "id": "3.1.3-02",
@@ -258,14 +258,14 @@
   "obj": "3.1.3",
   "difficulty": "hard",
   "type": "order",
-  "stem": "Contoso, Ltd. uses Microsoft Defender for Security for AI and Microsoft Copilot Studio. The security administrator and the Power Platform administrator are different people. You need to connect Copilot Studio agents to Defender real-time protection.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "stem": "Contoso, Ltd. has onboarded Microsoft Agent 365, and security for AI agents is enabled in Microsoft Defender. The Microsoft 365 app connector is not yet connected. You need to block Microsoft Copilot Studio agent tool invocations that attempt secret exfiltration.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
   "choices": [
-   "In the Defender portal, open the Copilot Studio step on the Get started page and turn on Real-time protection.",
-   "Copy the Power Platform integration URL from the Defender portal and share it with the Power Platform administrator.",
-   "Have the Power Platform administrator complete the threat detection setup in the Power Platform admin center with the Entra application App ID.",
-   "Paste the App ID from the Power Platform administrator into the Defender portal and select Save.",
-   "Enable the Microsoft Defender for AI Services plan on each Azure subscription.",
-   "Create a Microsoft Purview collection policy for Copilot Studio interactions."
+   "In the Security for AI settings, open Get started and connect the Microsoft 365 app connector.",
+   "Under Policies & rules, open Real-time protection and select Create rule.",
+   "On the Rule details step, set the status, rule name and description.",
+   "Choose the agent scope and detection types, then review and create the rule.",
+   "In the Power Platform admin center, add Defender as the threat detection provider.",
+   "Enable the Microsoft Defender for AI Services plan on each Azure subscription."
   ],
   "answer": [
    0,
@@ -273,16 +273,16 @@
    2,
    3
   ],
-  "explanation": "The Defender side starts the integration and provides the URL, the Power Platform administrator completes the onboarding with the Entra application, and the App ID is then entered in Defender so that the step shows Connected.",
+  "explanation": "Enabling security for AI agents, including the Microsoft 365 app connector, is the prerequisite for real-time protection. You then create a custom rule: open the Real-time protection page, fill in the rule details, choose scope and detection types, and create the rule. The earlier onboarding through the Power Platform admin center was retired on December 23, 2026.",
   "rationale": [
-   "Step 1: the Real-time protection toggle in the Copilot Studio step starts the integration and exposes the Power Platform integration URL.",
-   "Step 2: the Power Platform administrator needs the URL from Defender to configure the threat detection system, so you copy it and share it.",
-   "Step 3: the Power Platform administrator completes the onboarding in the Power Platform admin center and must use the same App ID as the Microsoft Entra application.",
-   "Step 4: you paste the App ID into the Defender portal and save, after which the Copilot Studio step shows a Connected status.",
-   "Incorrect: the Defender for AI Services plan protects Azure AI model deployments in Defender for Cloud. It is not part of connecting Copilot Studio. Use it for Azure OpenAI workloads.",
-   "Incorrect: a Purview collection policy captures prompts and responses for data security and compliance. It does not connect Copilot Studio to real-time protection. Use it for governance of AI interactions."
+   "Step 1: the Microsoft 365 app connector is part of enabling security for AI agents, which is a prerequisite for real-time protection rules.",
+   "Step 2: rules are managed under Settings, Security for AI, Policies & rules, Real-time protection, where Create rule starts the wizard.",
+   "Step 3: the first wizard step defines the rule status, name and description before any scope or detection settings.",
+   "Step 4: the next step sets which agents are in scope and which detection types block, followed by review and creation of the rule.",
+   "Incorrect: configuring Defender as a threat detection provider in Power Platform belongs to the retired onboarding experience and must be removed, not added.",
+   "Incorrect: the Defender for AI Services plan protects Azure AI model deployments in Defender for Cloud. It is not part of protecting Copilot Studio agents."
   ],
-  "ref": "https://learn.microsoft.com/defender-xdr/security-for-ai/get-started-defender-security-for-ai"
+  "ref": "https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-real-time-protection"
  },
  {
   "id": "3.1.3-04",
@@ -435,22 +435,22 @@
   "obj": "3.1.5",
   "difficulty": "medium",
   "type": "single",
-  "stem": "Adatum Corporation uses Microsoft Defender XDR and has not onboarded Microsoft Sentinel. A security analyst who has the Exposure management (read) permission opens an incident that involves an agent identity, and the context menu of the entity does not offer blast radius analysis.\n\nWhat should you do first?",
+  "stem": "Adatum Corporation uses Microsoft Defender XDR and onboarded to the Microsoft Sentinel data lake in early 2026. A security analyst can view incidents but has no exposure management permissions. The analyst opens an incident that involves an AI agent, and the context menu of the entity does not offer blast radius analysis.\n\nWhat should you do?",
   "choices": [
-   "Onboard the tenant to the Microsoft Sentinel data lake.",
-   "Enable the Defender for Cloud Apps session control.",
-   "Create a custom detection rule on the AgentsInfo table.",
+   "Grant the analyst the Exposure management (read) permission in Defender.",
+   "Enable the Defender for Cloud Apps session control for the analyst.",
+   "Create a custom detection rule that queries the AgentsInfo table.",
    "Assign the analyst the Conditional Access Administrator role."
   ],
   "answer": [
    0
   ],
-  "explanation": "Blast radius analysis is built on the Microsoft Sentinel data lake and graph infrastructure, so the data lake onboarding is a prerequisite. The analyst also needs Exposure management (read) permission or higher, which is already granted.",
+  "explanation": "Viewing blast radius analysis requires Exposure management (read) permission or higher. The tenant already meets the data requirement in this scenario because it onboarded to the Sentinel data lake before September 23, 2026, which Microsoft Learn lists as the condition for availability.",
   "rationale": [
-   "Correct: the blast radius graph requires onboarding to the Sentinel data lake, and the analyst already holds the other prerequisite, Exposure management (read).",
-   "Incorrect: session control in Defender for Cloud Apps governs sessions of cloud apps. It has no role in generating the incident graph paths. Use it to control user sessions in apps.",
-   "Incorrect: a custom detection rule creates alerts from hunting queries. It does not enable the blast radius graph. Use it to automate detection of agent behavior.",
-   "Incorrect: the Conditional Access Administrator role manages access policies. It is not required to view blast radius and does not provide the data lake. Use it to author policies for agents."
+   "Correct: Exposure management (read) or higher is the permission that blast radius analysis requires, and it is the prerequisite that the analyst is missing.",
+   "Incorrect: session control in Defender for Cloud Apps governs sessions of cloud apps. It has no role in showing incident graph paths. Use it to control user sessions.",
+   "Incorrect: a custom detection rule creates alerts from hunting queries. It does not give the analyst access to the blast radius graph. Use it to automate detections.",
+   "Incorrect: the Conditional Access Administrator role manages access policies. It does not grant exposure management permissions. Use it to author policies."
   ],
   "ref": "https://learn.microsoft.com/defender-xdr/investigate-incidents"
  },
@@ -616,22 +616,22 @@
   "obj": "3.1.7",
   "difficulty": "easy",
   "type": "single",
-  "stem": "Contoso, Ltd. has several teams that each use their own Microsoft Foundry project. The platform team must enforce tokens-per-minute limits and total token quotas per project across the model deployments, so that one project cannot use all the capacity.\n\nWhich capability should you configure?",
+  "stem": "Contoso, Ltd. has several teams that each use their own Microsoft Foundry project and consume shared models through Azure API Management. The platform team must enforce tokens-per-minute limits and total token quotas per project, so that one project cannot use all the capacity.\n\nWhat should you configure?",
   "choices": [
-   "AI Gateway in Foundry, which uses Azure API Management",
-   "A guardrail with controls on user input and output",
-   "The Defender for AI Services plan on the subscription",
-   "A tokens-per-minute quota on a single model deployment"
+   "An llm-token-limit policy with a counter key for each project",
+   "A guardrail with controls on user input and output of each project",
+   "The Defender for AI Services plan on the Azure subscription",
+   "A tokens-per-minute quota on the shared model deployment"
   ],
   "answer": [
    0
   ],
-  "explanation": "AI Gateway uses Azure API Management to apply token rate limits and quotas at the project level, which prevents one project from monopolizing capacity.",
+  "explanation": "The llm-token-limit policy in API Management limits token rate and quota per counter key, so each project gets its own limit. Token limits are now edited in API Management policy XML; the earlier token settings in the Foundry UI are read-only. Only requests that pass through the gateway are limited.",
   "rationale": [
-   "Correct: AI Gateway sits between clients and the model deployments of a project and enforces TPM limits and token quotas per project, which is the multi-team containment the stem describes.",
-   "Incorrect: guardrails detect risks such as jailbreaks and harmful content at intervention points. They do not meter tokens. Use them for content safety, not for capacity control.",
-   "Incorrect: Defender for AI Services detects threats and raises alerts. It does not limit token consumption. Use it for threat detection on Azure AI model deployments.",
-   "Incorrect: a deployment quota limits one deployment and cannot divide capacity across projects or teams. Use it when a single app calls a single deployment."
+   "Correct: llm-token-limit enforces tokens-per-minute and token quotas for each counter key, so a key per project contains each team separately.",
+   "Incorrect: guardrails detect risks such as jailbreaks and harmful content at intervention points. They do not meter tokens. Use them for content safety.",
+   "Incorrect: Defender for AI Services detects threats and raises alerts. It does not limit token consumption. Use it for threat detection on model deployments.",
+   "Incorrect: a deployment quota limits one deployment as a whole and cannot divide its capacity across projects or teams. Use it to size a single deployment."
   ],
   "ref": "https://learn.microsoft.com/azure/foundry/control-plane/how-to-enforce-limits-models"
  },
@@ -719,22 +719,22 @@
   "obj": "3.1.7",
   "difficulty": "hard",
   "type": "single",
-  "stem": "Woodgrove Bank created an AI Gateway for its Foundry resource and configured token limits. The Foundry project named Project1 existed before the gateway was created. Test requests from Project1 exceed the configured limit, but the requests succeed and do not appear in the API Management metrics.\n\nWhat should you do?",
+  "stem": "Woodgrove Bank exposes a model through Azure API Management with an llm-token-limit policy and added it to the Foundry project Project1 as a connected model. An agent in Project1 uses a regular model deployment of the same model. Test requests from the agent exceed the limit, but succeed and do not appear in the API Management metrics.\n\nWhat should you do?",
   "choices": [
-   "Add Project1 to the gateway so that its gateway status is Enabled.",
-   "Assign API Management Service Contributor to the managed identity of Project1.",
-   "Add the llm-token-limit policy manually at the global scope of API Management.",
-   "Create a diagnostic setting for the gateway logs in a Log Analytics workspace."
+   "Configure the agent to use the gateway-backed connected model.",
+   "Assign API Management Service Contributor to the Project1 identity.",
+   "Move the llm-token-limit policy to the global scope of API Management.",
+   "Create a diagnostic setting for the API Management gateway logs."
   ],
   "answer": [
    0
   ],
-  "explanation": "Existing projects are not automatically enabled for AI Gateway. Until the project is added, its requests bypass the gateway, so limits do not apply.",
+  "explanation": "Connecting API Management to a Foundry project does not route all traffic through it. A request passes the gateway only when it uses the gateway-backed connected model or a gateway endpoint. A regular model deployment stays on its direct route, so policies and gateway metrics do not apply.",
   "rationale": [
-   "Correct: existing projects are not enabled automatically. Selecting Add project to gateway sets the gateway status to Enabled, after which requests flow through API Management and limits apply.",
-   "Incorrect: the role is needed by the administrator who enables the gateway for a project on an existing API Management instance, not by the project identity. It does not route traffic.",
-   "Incorrect: the limits are configured per project in the AI Gateway settings of Foundry. A manual global policy does not route Project1 traffic through the gateway. Use custom policies for advanced scenarios.",
-   "Incorrect: diagnostic settings only collect logs of requests that pass through the gateway. They do not make the project use it. Use them to verify traffic after the project is enabled."
+   "Correct: selecting the connected model routes the agent requests through API Management, where the token limit is enforced and the requests are measured.",
+   "Incorrect: a management role on API Management lets an identity change the service. It does not route model requests through the gateway or apply limits.",
+   "Incorrect: a broader policy scope affects only requests that reach API Management. The requests of this agent go directly to the model deployment.",
+   "Incorrect: diagnostic settings only collect logs of requests that reach the gateway. They do not reroute traffic. Use them to verify the routing afterwards."
   ],
   "ref": "https://learn.microsoft.com/azure/foundry/configuration/enable-ai-api-management-gateway-portal"
  },
@@ -864,7 +864,7 @@
   "obj": "3.1.9",
   "difficulty": "medium",
   "type": "single",
-  "stem": "Litware, Inc. has a model deployment whose guardrail sets Violence detection to High for user input and output. Agent1 uses that model in Foundry Agent Service. The guardrail that is assigned to Agent1 sets Violence detection to Low for user input and output, and has no Violence control for tool calls or tool responses.\n\nWhich statement should you use to describe how Violence is detected for Agent1?",
+  "stem": "Litware, Inc. has a model deployment whose guardrail sets Violence detection to High for user input and output. Agent1 is a prompt agent in Foundry Agent Service that uses the model. The guardrail that is assigned to Agent1 sets Violence detection to Low for user input and output, and has no Violence control for tool calls or tool responses.\n\nWhich statement should you use to describe how Violence is detected for Agent1?",
   "choices": [
    "User input and output are scanned at Low, and tool calls and tool responses are not scanned.",
    "User input and output are scanned at High, and tool calls and tool responses are scanned at Low.",
@@ -916,7 +916,7 @@
    "Agents only (preview). Scans the proposed tool and arguments before execution. Use it for harmful content that the agent would send out.",
    "Agents only (preview). Scans what a tool returns before it enters agent memory. Use it for indirect prompt injection.",
    "Scans the final completion that is returned to the user. Use it for harmful content or protected material in answers.",
-   "Hosted agents only (preview). Governs which outbound destinations an agent can reach. It is not an intervention point for content."
+   "Governs which outbound destinations an agent can reach, for hosted agents and, in preview, some prompt agents. It is not an intervention point for content."
   ],
   "explanation": "Match the point where the risk enters: prompts at user input, outgoing tool content at tool call, returned tool content at tool response. Output covers the final answer.",
   "ref": "https://learn.microsoft.com/azure/foundry/guardrails/intervention-points"

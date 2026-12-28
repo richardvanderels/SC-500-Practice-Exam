@@ -118,7 +118,7 @@
    1,
    2
   ],
-  "explanation": "ADE needs a key vault that is enabled for disk encryption and located in the VM region, then a KEK in that vault, and finally the encryption command that references both. A disk encryption set and the EncryptionAtHost feature belong to other encryption options.",
+  "explanation": "ADE needs a key vault that is enabled for disk encryption and located in the VM region, then a KEK in that vault, and finally the encryption command that references both. A disk encryption set and the EncryptionAtHost feature belong to other encryption options. Azure Disk Encryption is scheduled to retire on September 15, 2028, and Microsoft recommends encryption at host for new VMs, so use ADE only where an existing requirement calls for it.",
   "rationale": [
    "Step 1: the vault must exist, in the same region as the VM, and be enabled for disk encryption before any key or encryption command can reference it.",
    "Step 2: the KEK is an RSA key stored in the vault. It must exist before the VM encryption command can wrap the BitLocker secret with it.",

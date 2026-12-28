@@ -34,12 +34,17 @@ not every fact was verified. Review them before you rely on them:
 - **3.1.5 (blast radius):** four questions assume an Entra agent identity can be
   chosen as a node in the blast-radius graph. Learn does not confirm this.
 - **3.3.8-03:** `MatchRule` appears as a wrong option; it was not seen on Learn.
+  The rate-limit rule question now states that rate-limit rules do not support Allow.
 - **2.3.6-07:** the zone `privatelink.vaultcore.azure.net` was not seen on Learn.
+- **Retired features:** the Copilot Studio real-time protection onboarding (3.1.3,
+  retired 23 December 2026) and the data lake condition for blast radius (3.1.5-02,
+  lapsed 23 September 2026) were rewritten to the current Defender rules and
+  permissions. Check again if Learn changes these pages.
 - **Command syntax:** a few Azure CLI commands in order questions were not
   confirmed (2.1.2-07, 2.1.4-07, 3.2.1-04, 1.3.5-05). Several 2.3 and 4.3 order
   questions use worded steps, not commands.
 - **Preview features:** many questions cover preview features (agent guardrails,
-  egress controls, Copilot Studio real-time protection, agent risk).
+  egress controls, agent risk, and the prompt agent variants in 3.1.9).
 - **Difficulty:** group 1.3 has 18 easy, 18 medium and 9 hard questions.
 - **Passes not run:** no separate conversion or verification pass (`CONVERT.md`,
   `VERIFY.md`) was done, and the explanation length rule was not checked everywhere.
